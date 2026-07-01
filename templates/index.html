@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Office Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Box Office Revenue Prediction</h1>
+        <form method="POST">
+            <label for="genre">Genre:</label>
+            <select id="genre" name="genre">
+                <option value="Action">Action</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Drama">Drama</option>
+            </select><br><br>
+
+            <label for="budget">Budget ($):</label>
+            <input type="number" id="budget" name="budget" step="any" required><br><br>
+
+            <label for="director">Director:</label>
+            <select id="director" name="director">
+                <option value="Director1">Director1</option>
+                <option value="Director2">Director2</option>
+            </select><br><br>
+
+            <label for="runtime">Runtime (minutes):</label>
+            <input type="number" id="runtime" name="runtime" step="any" required><br><br>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction is not none %}
+        <h2>Predicted Revenue: ${{ prediction | round(2) }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
